@@ -422,3 +422,6 @@ the commits):
 - `SECURITY.md`: GitHub private vulnerability reporting was not enabled for
   this repository on 2026-12-21, so the policy now also gives a fallback: an
   issue that asks for a private contact and contains no vulnerability details.
+- `README.md`: the License section notes that the npm package
+  `weasley-frame@1.0.0` was published before the license restoration and that
+  its metadata still lists Apache-2.0. The package version is unchanged.

@@ -328,3 +328,11 @@ The release zip built by `npm run build:release` contains LICENSE, NOTICE,
 MODIFICATIONS.md and docs/DIFFERENCES_FROM_UPSTREAM.md, and its `README.txt`
 links the source at the commit it was built from (checked by
 `tests/release-notices.test.mjs`).
+
+**npm package metadata.** The launcher on npm,
+[`weasley-frame@1.0.0`](https://www.npmjs.com/package/weasley-frame/v/1.0.0),
+was published on 2026-08-02, before the license was restored, and its metadata
+still lists Apache-2.0 and the author "Weasley Contributors". A published npm
+version cannot be edited, so npm will show AGPL-3.0 only after a new version is
+published. `weasley-frame install` clones this repository, so the code it
+installs is under AGPL-3.0.
