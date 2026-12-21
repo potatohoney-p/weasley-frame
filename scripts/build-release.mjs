@@ -11,6 +11,11 @@ import {
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  copyReleaseNotices,
+  releaseLicenseText,
+  resolveSourceRevision,
+} from "./release-notices.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const frontendDir = join(repoRoot, "frontend");
@@ -214,7 +219,8 @@ This artifact does not bundle the Convex binary. Start it with the Weasley Frame
 or run Convex locally and set CONVEX_URL/NEXT_PUBLIC_CONVEX_URL. The Convex app
 source and CLI runtime are included so the Weasley Frame CLI can deploy functions to a
 fresh local Convex backend.
-`,
+
+${releaseLicenseText(resolveSourceRevision(repoRoot))}`,
   );
 }
 
@@ -302,6 +308,7 @@ async function main() {
   await copyConvexRuntime();
   await writeStartScript();
   await writeReadme();
+  await copyReleaseNotices(repoRoot, packageRoot);
 
   console.log("Creating zip artifact...");
   createZipArtifact();

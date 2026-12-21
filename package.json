@@ -10,7 +10,9 @@
     "bin",
     "README.md",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "MODIFICATIONS.md",
+    "docs/DIFFERENCES_FROM_UPSTREAM.md"
   ],
   "scripts": {
     "build": "npm run build --prefix backend && npm run build --prefix frontend",

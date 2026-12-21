@@ -5,7 +5,7 @@
     "license": "AGPL-3.0-only",
     "author": "TinyFish and the BigSet contributors (https://github.com/tinyfish-io/bigset-oss)",
     "contributors": [
-      "potatohoney-p (https://github.com/potatohoney-p)"
+        "potatohoney-p (https://github.com/potatohoney-p)"
     ],
     "repository": {
         "type": "git",
