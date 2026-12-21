@@ -413,3 +413,12 @@ the commits):
 - `docs/DIFFERENCES_FROM_UPSTREAM.md`: the line-attribution section says the
   lines were added in the owner's commits and describes what the measure does
   not show.
+
+## 2026-12-21 - final review polish
+
+Further changes on branch `portfolio-upgrade-2026-12` (see the git history for
+the commits):
+
+- `SECURITY.md`: GitHub private vulnerability reporting was not enabled for
+  this repository on 2026-12-21, so the policy now also gives a fallback: an
+  issue that asks for a private contact and contains no vulnerability details.
