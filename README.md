@@ -23,8 +23,10 @@
 > Mastra agents and workflows, the Convex schema, schema inference and the
 > populate pipeline. This fork adds cell-level captured evidence, an offline
 > dataset-quality gate, run-lifecycle fixes with offline regression tests, and
-> the `weasley-frame` npm launcher. Dated changes are listed in
-> [MODIFICATIONS.md](MODIFICATIONS.md).
+> the `weasley-frame` npm launcher. See
+> [docs/DIFFERENCES_FROM_UPSTREAM.md](docs/DIFFERENCES_FROM_UPSTREAM.md) for
+> what is upstream code and what changed, and [MODIFICATIONS.md](MODIFICATIONS.md)
+> for the dated list of changes.
 
 ![Weasley Frame turns live web sources into verified tables](assets/weasley-frame-hero.png)
 

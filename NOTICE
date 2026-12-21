@@ -16,6 +16,7 @@ Modifications by potatohoney-p, licensed under AGPL-3.0. The combined work is
 distributed under AGPL-3.0; see LICENSE.
 
 Modified files and dates are listed in MODIFICATIONS.md and recorded in the
-git history of this repository from commit adf511c onward.
+git history of this repository from commit adf511c onward. A comparison with
+upstream is in docs/DIFFERENCES_FROM_UPSTREAM.md.
 
 Third-party dependencies remain subject to their respective licenses.

@@ -387,3 +387,5 @@ commits):
 - `CLAUDE.md`, `CONTRIBUTING.md`: license wording changed from Apache-2.0 to
   AGPL.
 - Added this file.
+- Added `docs/DIFFERENCES_FROM_UPSTREAM.md` and the comparison script
+  `scripts/provenance/compare-upstream.py` used for its line counts.
