@@ -1,5 +1,21 @@
 Weasley Frame
-Copyright 2026 Weasley Contributors
 
-This product includes software developed by Weasley Contributors.
+This project is a modified fork of BigSet by TinyFish
+(https://github.com/tinyfish-io/bigset-oss), licensed under the GNU Affero
+General Public License v3.0 (AGPL-3.0). It was imported from upstream commit
+16d5849201a3852b00721a0b8cc493a0c0b14a50 (2026-07-30) into this repository's
+first commit, adf511c (2026-08-01). The upstream git history was not carried
+into this repository.
+
+Original work by TinyFish and the BigSet contributors, licensed under
+AGPL-3.0. No project-specific copyright line is present upstream: the upstream
+LICENSE file contains only the GNU AGPL v3 text, and no upstream source file
+carries a copyright or SPDX header.
+
+Modifications by potatohoney-p, licensed under AGPL-3.0. The combined work is
+distributed under AGPL-3.0; see LICENSE.
+
+Modified files and dates are listed in MODIFICATIONS.md and recorded in the
+git history of this repository from commit adf511c onward.
+
 Third-party dependencies remain subject to their respective licenses.

@@ -9,10 +9,22 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Apache-2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-f2ad32" /></a>
+  <a href="LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-f2ad32" /></a>
   <img alt="Node.js 22+" src="https://img.shields.io/badge/node-%3E%3D22-5fa04e" />
   <img alt="Open source" src="https://img.shields.io/badge/Weasley-open%20source-0b1736" />
 </p>
+
+> **Origin.** Weasley Frame is a modified fork of
+> [BigSet](https://github.com/tinyfish-io/bigset-oss) by TinyFish and the BigSet
+> contributors (AGPL-3.0), imported from upstream commit
+> [`16d5849`](https://github.com/tinyfish-io/bigset-oss/commit/16d5849201a3852b00721a0b8cc493a0c0b14a50)
+> (2026-07-30). The upstream git history was not carried into this repository.
+> The base application is upstream code: the Next.js UI, the Fastify backend and
+> Mastra agents and workflows, the Convex schema, schema inference and the
+> populate pipeline. This fork adds cell-level captured evidence, an offline
+> dataset-quality gate, run-lifecycle fixes with offline regression tests, and
+> the `weasley-frame` npm launcher. Dated changes are listed in
+> [MODIFICATIONS.md](MODIFICATIONS.md).
 
 ![Weasley Frame turns live web sources into verified tables](assets/weasley-frame-hero.png)
 
@@ -30,7 +42,7 @@ produce rows you can inspect or export as CSV/XLSX.
   day, or week.
 - **Local credentials:** keep provider keys in the operating-system keychain.
 - **Portable data:** browse in the UI and export CSV or XLSX.
-- **Open development:** Apache-2.0 source, contribution guide, and reproducible
+- **Open development:** AGPL-3.0 source, contribution guide, and reproducible
   local stack.
 
 ## Architecture
@@ -199,9 +211,9 @@ The local setup screen stores credentials in your OS keychain.
 | `NEXT_PUBLIC_POSTHOG_KEY` | No | Opt-in product analytics |
 
 Create keys at [TinyFish](https://agent.tinyfish.ai/api-keys) and
-[OpenRouter](https://openrouter.ai/settings/keys). Weasley Frame is independent
-open-source software; provider names and marks remain the property of their
-respective owners.
+[OpenRouter](https://openrouter.ai/settings/keys). Weasley Frame is a fork of
+BigSet maintained by potatohoney-p; it is not an official TinyFish release.
+Provider names and marks remain the property of their respective owners.
 
 Do not commit `.env` files or credentials. Local API keys are never written into
 the repository.
@@ -272,6 +284,10 @@ Populate also rejects resolved stream errors and records stopped agent attempts
 as errors, while retaining observed usage and the existing partial-results
 lifecycle. See [populate completion integrity](docs/populate-completion.md).
 
+Manual populate/update requests prepare read-only context and model settings
+before claiming a dataset, so a settings outage does not strand it as active.
+See [manual startup guarantees and limits](docs/manual-startup.md).
+
 ### Captured cell evidence
 
 The cell drawer shows column-specific excerpts captured by the research tools,
@@ -288,9 +304,18 @@ exercise the actual Convex handlers and render the cell drawer.
 
 ## License
 
-Copyright 2026 Weasley Contributors. Released under the
-[Apache License 2.0](LICENSE). Third-party dependencies retain their own licenses.
+Weasley Frame is licensed under the GNU Affero General Public License v3.0
+([LICENSE](LICENSE)), the license of the upstream BigSet project. Package
+metadata uses the SPDX identifier `AGPL-3.0-only` because upstream names
+version 3 and states no "or later" option. Original work is by TinyFish and the
+BigSet contributors; modifications are by potatohoney-p. See [NOTICE](NOTICE)
+and [MODIFICATIONS.md](MODIFICATIONS.md). Third-party dependencies retain their
+own licenses.
 
-Manual populate/update requests prepare read-only context and model settings
-before claiming a dataset, so a settings outage does not strand it as active.
-See [manual startup guarantees and limits](docs/manual-startup.md).
+**Network use (AGPL-3.0 section 13).** If you modify Weasley Frame and let
+other people interact with your modified version over a network, section 13
+requires you to offer those users the Corresponding Source of your version,
+for example through a prominent link in the UI. The UI in this repository does
+not include such a link, so an operator who deploys a modified version for
+other users must add one or provide the source in another way that meets
+section 13.

@@ -30,8 +30,11 @@
     "ai-agents",
     "open-source"
   ],
-  "author": "Weasley Contributors",
-  "license": "Apache-2.0",
+  "author": "potatohoney-p (https://github.com/potatohoney-p)",
+  "contributors": [
+    "TinyFish and the BigSet contributors (https://github.com/tinyfish-io/bigset-oss)"
+  ],
+  "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/potatohoney-p/weasley-frame.git"

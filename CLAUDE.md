@@ -48,5 +48,5 @@ Convex is self-hosted — it does NOT hot-reload when you edit files in `fronten
 
 In CI/prod, run `npx convex deploy` with `CONVEX_SELF_HOSTED_URL` and `CONVEX_SELF_HOSTED_ADMIN_KEY` set as env vars.
 
-This is an Apache-2.0 open-source project. Do not commit secrets, API keys, or private runtime data.
+This is an open-source (AGPL) project. Do not commit secrets, API keys, or private runtime data.
 

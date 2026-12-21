@@ -2,8 +2,11 @@
     "name": "weasley-frame-frontend",
     "version": "0.1.0",
     "description": "Next.js frontend for Weasley Frame",
-    "license": "Apache-2.0",
-    "author": "Weasley Contributors",
+    "license": "AGPL-3.0-only",
+    "author": "TinyFish and the BigSet contributors (https://github.com/tinyfish-io/bigset-oss)",
+    "contributors": [
+      "potatohoney-p (https://github.com/potatohoney-p)"
+    ],
     "repository": {
         "type": "git",
         "url": "git+https://github.com/potatohoney-p/weasley-frame.git",
