@@ -326,7 +326,9 @@ further, the offer must point to the source of your version.
 
 The release zip built by `npm run build:release` contains LICENSE, NOTICE,
 MODIFICATIONS.md and docs/DIFFERENCES_FROM_UPSTREAM.md, and its `README.txt`
-links the source at the commit it was built from (checked by
+links the source at the commit it was built from. A local build started from a
+working tree with uncommitted or untracked changes prints a warning and links
+the repository without a commit, because no commit holds its source (checked by
 `tests/release-notices.test.mjs`).
 
 **npm package metadata.** The launcher on npm,

@@ -36,25 +36,67 @@ export async function copyReleaseNotices(repoRoot, packageRoot) {
   }
 }
 
-// GitHub Actions sets GITHUB_SHA; local builds fall back to the checked-out
-// commit. Anything that is not a full commit SHA is ignored.
-export function resolveSourceRevision(repoRoot, env = process.env) {
-  const fromEnv = env.GITHUB_SHA?.trim().toLowerCase();
-  if (fromEnv && COMMIT_SHA.test(fromEnv)) return fromEnv;
-  const result = spawnSync("git", ["rev-parse", "HEAD"], {
+function runGit(repoRoot, env, args) {
+  return spawnSync("git", args, {
     cwd: repoRoot,
     env,
     encoding: "utf8",
     shell: false,
   });
-  const fromGit = result.status === 0 ? result.stdout.trim().toLowerCase() : "";
-  return COMMIT_SHA.test(fromGit) ? fromGit : undefined;
+}
+
+// GitHub Actions sets GITHUB_SHA to the commit of its clean checkout. Local
+// builds fall back to the checked-out commit, but only when the working tree
+// has no uncommitted or untracked changes: otherwise that commit is not the
+// source of the build, so this returns undefined and README.txt links the
+// repository without a commit. Anything that is not a full commit SHA is
+// ignored.
+export function resolveSourceRevision(repoRoot, env = process.env, warn = console.warn) {
+  const fromEnv = env.GITHUB_SHA?.trim().toLowerCase();
+  if (fromEnv && COMMIT_SHA.test(fromEnv)) return fromEnv;
+  const head = runGit(repoRoot, env, ["rev-parse", "HEAD"]);
+  const fromGit = head.status === 0 ? head.stdout.trim().toLowerCase() : "";
+  if (!COMMIT_SHA.test(fromGit)) return undefined;
+
+  const status = runGit(repoRoot, env, [
+    "--no-optional-locks",
+    "status",
+    "--porcelain",
+    "--untracked-files=normal",
+  ]);
+  if (status.status !== 0) {
+    warn("Warning: git status failed, so README.txt links the repository without a commit.");
+    return undefined;
+  }
+  const changed = status.stdout.split("\n").filter((line) => line.trim() !== "");
+  if (changed.length > 0) {
+    warn(
+      `Warning: ${changed.length} uncommitted or untracked path(s) in the working tree, ` +
+        `so commit ${fromGit.slice(0, 12)} is not the source of this build and README.txt ` +
+        "links the repository without a commit. Commit the changes and rebuild to link the " +
+        "exact source. If you distribute this build or run it for other users, provide its " +
+        "Corresponding Source yourself.",
+    );
+    return undefined;
+  }
+  return fromGit;
 }
 
 export function releaseLicenseText(revision) {
   const source = revision && COMMIT_SHA.test(revision)
-    ? `${SOURCE_REPOSITORY_URL}/tree/${revision}`
-    : SOURCE_REPOSITORY_URL;
+    ? `Corresponding Source for this build:
+  ${SOURCE_REPOSITORY_URL}/tree/${revision}
+
+If you let other people use this build over a network, section 13 of the
+license requires you to offer them the Corresponding Source, for example with
+the link above.`
+    : `Source repository:
+  ${SOURCE_REPOSITORY_URL}
+
+This build does not record the exact commit it was built from, so the
+repository above may not match it. If you let other people use this build
+over a network, section 13 of the license requires you to offer them the
+Corresponding Source of this build.`;
   return `License and source
 
 Weasley Frame is a modified version of BigSet by TinyFish
@@ -63,11 +105,6 @@ the GNU Affero General Public License v3.0; see LICENSE. NOTICE and
 MODIFICATIONS.md in this directory describe the origin and the
 changes.
 
-Corresponding Source for this build:
-  ${source}
-
-If you let other people use this build over a network, section 13 of the
-license requires you to offer them the Corresponding Source, for example with
-the link above.
+${source}
 `;
 }

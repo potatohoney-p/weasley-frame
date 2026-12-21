@@ -200,7 +200,7 @@ console.log("Press Ctrl+C to stop.");
   );
 }
 
-async function writeReadme() {
+async function writeReadme(sourceRevision) {
   await writeFile(
     join(packageRoot, "README.txt"),
     `Weasley Frame local release build
@@ -220,7 +220,7 @@ or run Convex locally and set CONVEX_URL/NEXT_PUBLIC_CONVEX_URL. The Convex app
 source and CLI runtime are included so the Weasley Frame CLI can deploy functions to a
 fresh local Convex backend.
 
-${releaseLicenseText(resolveSourceRevision(repoRoot))}`,
+${releaseLicenseText(sourceRevision)}`,
   );
 }
 
@@ -269,6 +269,9 @@ function releaseFrontendAppDir() {
 }
 
 async function main() {
+  // Resolve the source commit before building, so files the build itself
+  // writes cannot change the answer.
+  const sourceRevision = resolveSourceRevision(repoRoot);
   await rm(workDir, { recursive: true, force: true });
   await rm(artifactPath, { force: true });
   await mkdir(join(packageRoot, "backend"), { recursive: true });
@@ -307,7 +310,7 @@ async function main() {
   );
   await copyConvexRuntime();
   await writeStartScript();
-  await writeReadme();
+  await writeReadme(sourceRevision);
   await copyReleaseNotices(repoRoot, packageRoot);
 
   console.log("Creating zip artifact...");

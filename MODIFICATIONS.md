@@ -425,3 +425,11 @@ the commits):
 - `README.md`: the License section notes that the npm package
   `weasley-frame@1.0.0` was published before the license restoration and that
   its metadata still lists Apache-2.0. The package version is unchanged.
+- `scripts/release-notices.mjs`, `scripts/build-release.mjs`: outside GitHub
+  Actions, the release build links a commit as the source only when the
+  working tree has no uncommitted or untracked changes; otherwise it prints a
+  warning and `README.txt` links the repository and says the exact commit is
+  not recorded. The commit is now resolved before the build starts.
+  `tests/release-notices.test.mjs` covers clean, modified and untracked
+  checkouts and checks that the notices are copied before the zip is created.
+  `README.md` describes the behavior.
