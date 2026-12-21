@@ -389,3 +389,27 @@ commits):
 - Added this file.
 - Added `docs/DIFFERENCES_FROM_UPSTREAM.md` and the comparison script
   `scripts/provenance/compare-upstream.py` used for its line counts.
+
+## 2026-12-21 - review follow-up
+
+Further changes on branch `portfolio-upgrade-2026-12` (see the git history for
+the commits):
+
+- `package.json`: the npm `files` list adds `MODIFICATIONS.md` and
+  `docs/DIFFERENCES_FROM_UPSTREAM.md`, which NOTICE refers to. The description
+  says "sourced" instead of "verifiable". The version is unchanged.
+- `scripts/build-release.mjs` and the new `scripts/release-notices.mjs`: the
+  release zip now contains `LICENSE`, `NOTICE`, `MODIFICATIONS.md` and
+  `docs/DIFFERENCES_FROM_UPSTREAM.md`, and its `README.txt` has a license and
+  source section. New test: `tests/release-notices.test.mjs`.
+- `frontend/app/page.tsx`, `frontend/app/dashboard/page.tsx`: the label over
+  the example datasets is back to the upstream wording "Curated by BigSet".
+- `README.md`, `CONTRIBUTING.md`, `backend/src/email/templates/dataset-ready.ts`:
+  "verified" and "verifiable" replaced with "sourced". The README section 13
+  note now states that a deployment of this repository is itself a modified
+  version.
+- `backend/package.json`, `frontend/package.json`: indentation of the
+  `contributors` arrays.
+- `docs/DIFFERENCES_FROM_UPSTREAM.md`: the line-attribution section says the
+  lines were added in the owner's commits and describes what the measure does
+  not show.

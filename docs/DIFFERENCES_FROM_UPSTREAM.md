@@ -88,9 +88,9 @@ edits). No file is new. The only upstream file missing is `LICENSE`.
 
 The `4194d6b` row includes the restored upstream `LICENSE` (543 matching
 lines) and the generated `MODIFICATIONS.md` (389 new lines), so `0974b63` is
-the better measure of the owner's own work.
+the better measure of what the owner's commits added.
 
-## Owner-authored share
+## Own-authored share (lines not present upstream)
 
 At `0974b63`, 6,393 of 22,139 non-lockfile text lines (28.88%) have no match
 in upstream `16d5849`:
@@ -109,7 +109,10 @@ in upstream `16d5849`:
 | **Total** | **6,393** |
 
 The Apache-2.0 license text is not the owner's writing. Without its 200
-unmatched lines, 6,193 of 22,139 lines (27.97%) are the owner's. The 16-line
+unmatched lines, 6,193 of 22,139 lines (27.97%) were added in the owner's
+commits and are not present upstream. This is a line-matching measure: it
+shows which lines came from the owner's commits rather than from upstream, not
+how those lines were written (by hand or with coding tools). The 16-line
 `CODE_OF_CONDUCT.md` is adapted from Contributor Covenant 2.1.
 
 Per-file numbers come from `--detail`. The source files with the most changed
@@ -152,7 +155,7 @@ files directly in those directories, such as `package.json`. The 16 non-merge
 commits from `a506988` to `74ba053` add up to +5,563/-277 lines. The license
 and attribution changes from 2026-12-21 are listed in MODIFICATIONS.md.
 
-The owner's work falls into four areas:
+The owner's commits fall into four areas:
 
 - **Cell-level captured evidence.** Research tools keep a source excerpt, URL
   and capture time for each cell. Evidence is dropped when the value changes

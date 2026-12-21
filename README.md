@@ -314,10 +314,17 @@ BigSet contributors; modifications are by potatohoney-p. See [NOTICE](NOTICE)
 and [MODIFICATIONS.md](MODIFICATIONS.md). Third-party dependencies retain their
 own licenses.
 
-**Network use (AGPL-3.0 section 13).** If you modify Weasley Frame and let
-other people interact with your modified version over a network, section 13
-requires you to offer those users the Corresponding Source of your version,
-for example through a prominent link in the UI. The UI in this repository does
-not include such a link, so an operator who deploys a modified version for
-other users must add one or provide the source in another way that meets
-section 13.
+**Network use (AGPL-3.0 section 13).** Weasley Frame is already a modified
+version of BigSet. Treat any network deployment of this repository, unchanged
+or modified further, as running a modified AGPL program: it must prominently
+offer every user who interacts with it remotely the Corresponding Source of the
+deployed version. The UI in this repository does not include such an offer
+yet. Anyone who deploys it for other users, the maintainer included, must add
+one (for example a visible link to this repository at the deployed commit) or
+provide the source in another way that meets section 13. If you modify it
+further, the offer must point to the source of your version.
+
+The release zip built by `npm run build:release` contains LICENSE, NOTICE,
+MODIFICATIONS.md and docs/DIFFERENCES_FROM_UPSTREAM.md, and its `README.txt`
+links the source at the commit it was built from (checked by
+`tests/release-notices.test.mjs`).

@@ -58,9 +58,10 @@ export function releaseLicenseText(revision) {
   return `License and source
 
 Weasley Frame is a modified version of BigSet by TinyFish
-(${UPSTREAM_REPOSITORY_URL}). It is licensed under the GNU Affero General
-Public License v3.0; see LICENSE. NOTICE and MODIFICATIONS.md in this
-directory describe the origin and the changes.
+(${UPSTREAM_REPOSITORY_URL}). It is licensed under
+the GNU Affero General Public License v3.0; see LICENSE. NOTICE and
+MODIFICATIONS.md in this directory describe the origin and the
+changes.
 
 Corresponding Source for this build:
   ${source}
