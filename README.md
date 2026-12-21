@@ -28,7 +28,7 @@
 > what is upstream code and what changed, and [MODIFICATIONS.md](MODIFICATIONS.md)
 > for the dated list of changes.
 
-![Weasley Frame turns live web sources into verified tables](assets/weasley-frame-hero.png)
+![Weasley Frame turns live web sources into sourced tables](assets/weasley-frame-hero.png)
 
 Weasley Frame coordinates search, extraction, schema inference, source verification,
 deduplication, and scheduled refreshes in one local-first workspace. Describe the

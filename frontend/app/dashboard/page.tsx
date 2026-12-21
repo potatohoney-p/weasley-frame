@@ -202,7 +202,7 @@ export default function DashboardPage() {
             <div className="h-12" />
 
             <Section
-              eyebrow="Curated by Weasley Frame"
+              eyebrow="Curated by BigSet"
               heading="Explore live datasets"
               isLoading={curated === undefined}
               datasets={filteredCurated as unknown as DatasetCardData[]}

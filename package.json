@@ -1,7 +1,7 @@
 {
   "name": "weasley-frame",
   "version": "1.0.0",
-  "description": "Open-source live-web research workspace that turns a prompt into a verifiable, refreshable dataset.",
+  "description": "Open-source live-web research workspace that turns a prompt into a sourced, refreshable dataset.",
   "type": "module",
   "bin": {
     "weasley-frame": "bin/weasley-frame.mjs"

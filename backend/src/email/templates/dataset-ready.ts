@@ -95,7 +95,7 @@ export function datasetReadyTemplate(params: DatasetReadyParams): EmailTemplate 
             </tr>
             <tr>
               <td style="padding:18px 30px;border-top:1px solid #ece9df;color:#7c7f74;font-size:12px;line-height:1.5;">
-                Weasley Frame — verifiable datasets from the live web.
+                Weasley Frame — sourced datasets from the live web.
               </td>
             </tr>
           </table>

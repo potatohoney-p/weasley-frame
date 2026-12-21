@@ -1,6 +1,6 @@
 # Contributing to Weasley Frame
 
-Thank you for helping improve an open, verifiable web-research tool.
+Thank you for helping improve an open-source web-research tool.
 
 1. Fork the repository and create a focused branch.
 2. Run `make dev` for the supported development environment.

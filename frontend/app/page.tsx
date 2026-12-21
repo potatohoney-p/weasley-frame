@@ -78,7 +78,7 @@ export default function Home() {
             <div className="mb-10 flex items-end justify-between gap-6 flex-wrap">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.15em] text-muted font-semibold">
-                  Curated by Weasley Frame
+                  Curated by BigSet
                 </p>
                 <h2 className="mt-2 text-[26px] font-bold tracking-tight leading-none">
                   Explore live datasets
