@@ -37,7 +37,7 @@
                          "fastify-plugin":  "^5.1.0",
                          "posthog-node":  "^5.35.1",
                          "resend":  "^6.12.3",
-                         "zod":  "^4.4.3"
+                         "zod":  "^4.6.7"
                      },
     "devDependencies":  {
                             "@types/node":  "^22.0.0",
